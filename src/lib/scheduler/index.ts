@@ -11,13 +11,13 @@ let scheduledTask: ScheduledTask | null = null;
 let pruneTask: ScheduledTask | null = null;
 
 // Both prunes log and swallow their own errors.
-async function runPrunes() {
+export async function runPrunes() {
   const now = new Date();
   await pruneNotifications(now);
   await pruneAiCalls(now);
 }
 
-async function runDueAutomations() {
+export async function runDueAutomations() {
   const now = new Date();
   log.info("[Scheduler] Checking for due automations", {
     "scheduler.checked_at": now.toISOString(),

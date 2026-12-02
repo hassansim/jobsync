@@ -8,6 +8,6 @@ export const config = {
   matcher: [
     "/dashboard",
     "/dashboard/:path*",
-    "/api/((?!auth|mcp|v1).*)",
+    "/api/((?!auth|mcp|v1|cron).*)",
   ],
 };

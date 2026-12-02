@@ -37,6 +37,7 @@ const NEXTAUTH = "src/app/api/auth/[...nextauth]/route.ts";
 const MCP = "src/app/api/mcp/route.ts";
 const V1_PING = "src/app/api/v1/ping/route.ts";
 const V1_JOBS = "src/app/api/v1/jobs/route.ts";
+const CRON = "src/app/api/cron/route.ts";
 
 export const ROUTE_EXCEPTIONS: SecurityException[] = [
   {
@@ -108,6 +109,20 @@ export const ROUTE_EXCEPTIONS: SecurityException[] = [
     check: "proxy-coverage",
     category: "alternate-auth",
     reason: "Proxy matcher excludes /api/v1; the route checks its own PAT",
+  },
+  {
+    file: CRON,
+    target: "GET",
+    check: "auth-call",
+    category: "alternate-auth",
+    reason: "Vercel Cron: Bearer CRON_SECRET, compared in constant time",
+  },
+  {
+    file: CRON,
+    target: "/api/cron",
+    check: "proxy-coverage",
+    category: "alternate-auth",
+    reason: "Proxy matcher excludes /api/cron; the route checks CRON_SECRET",
   },
 ];
 

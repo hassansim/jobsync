@@ -12,6 +12,7 @@
     "dev": "next dev -p 3737",
     "dev:webpack": "next dev --webpack -p 3737",
     "build": "next build --webpack",
+    "vercel-build": "prisma generate && DATABASE_URL=\"${DIRECT_URL:-$DATABASE_URL}\" prisma migrate deploy && next build --webpack",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run --project unit --project component",
