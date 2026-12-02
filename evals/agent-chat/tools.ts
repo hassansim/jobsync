@@ -6,12 +6,14 @@ import {
   AgentAddQuestionSchema,
   AgentCoverLetterSchema,
   AgentGetResumeSchema,
+  AgentListJobsSchema,
   AgentMatchJobSchema,
   AgentReviewResumeSchema,
 } from '../../src/models/agent.schema';
 
 const SCHEMAS: Record<AgentToolName, z.ZodType> = {
   add_job: AgentAddJobSchema,
+  list_jobs: AgentListJobsSchema,
   get_resume: AgentGetResumeSchema,
   review_resume: AgentReviewResumeSchema,
   match_job: AgentMatchJobSchema,

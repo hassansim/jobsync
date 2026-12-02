@@ -14,7 +14,7 @@ import {
 describe("agent tool metadata", () => {
   it("preserves the model's tool order", () => {
     expect(AGENT_TOOL_NAMES).toEqual([
-      "add_job", "get_resume", "review_resume", "match_job", "generate_cover_letter", "add_question",
+      "add_job", "list_jobs", "get_resume", "review_resume", "match_job", "generate_cover_letter", "add_question",
     ]);
   });
 

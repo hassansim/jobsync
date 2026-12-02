@@ -5,6 +5,7 @@ import { addJobSettled, type PageContext } from "@/models/agent.model";
 import type { NestedGenerationGuard } from "@/lib/agent/steps/nestedGeneration";
 import { addJobNeedsApproval, buildAddJobTool } from "./addJob";
 import { buildGetResumeTool } from "./getResume";
+import { buildListJobsTool } from "./listJobs";
 import { buildReviewResumeTool } from "./reviewResume";
 import { buildMatchJobTool } from "./matchJob";
 import { buildGenerateCoverLetterTool } from "./generateCoverLetter";
@@ -36,6 +37,9 @@ const AGENT_TOOL_SERVER: Record<AgentToolName, AgentToolServerEntry> = {
     }),
     settled: (steps) => addJobSettled(steps[steps.length - 1] ?? {}),
     approval: addJobNeedsApproval,
+  },
+  list_jobs: {
+    build: (ctx) => buildListJobsTool(ctx.userId),
   },
   get_resume: {
     build: (ctx) => buildGetResumeTool(ctx.userId, ctx.pageContext?.resumeId),

@@ -173,6 +173,28 @@ export type AgentGetResumeResult =
   | { status: "no_resumes" }
   | { status: "unreadable"; title: string; reason: string };
 
+// What list_jobs returns to the model and to the result card
+export type AgentListJobsResult =
+  | {
+      status: "ok";
+      total: number;
+      shown: number;
+      jobs: {
+        id: string;
+        title: string;
+        company: string;
+        location: string | null;
+        status: string;
+        matchScore: number | null;
+        salaryRange: string | null;
+        jobType: string | null;
+        added: string;
+        applied: string | null;
+        due: string | null;
+      }[];
+    }
+  | { status: "error"; reason: string };
+
 export function omitHistoricalResumeText(part: UIMessage["parts"][number]): typeof part {
   if (part.type !== "tool-get_resume" || part.state !== "output-available") return part;
   const { output } = part;

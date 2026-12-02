@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { APP_CONSTANTS } from "@/lib/constants";
+import { APP_CONSTANTS, JOB_STATUS_VALUES } from "@/lib/constants";
 import { McpAddJobInputShape, McpAddQuestionInputShape } from "@/models/mcp.schema";
 
 export const AgentChatRequestSchema = z.object({
@@ -55,6 +55,17 @@ export const AgentGetResumeSchema = z.object({
 });
 
 export type AgentGetResumeInput = z.infer<typeof AgentGetResumeSchema>;
+
+// Filters only: the user is fixed by the session, never by the model
+export const AgentListJobsSchema = z.object({
+  status: z
+    .preprocess((v) => (typeof v === "string" ? v.toLowerCase() : v), z.enum(JOB_STATUS_VALUES))
+    .optional()
+    .describe(`Only jobs with this status. One of: ${JOB_STATUS_VALUES.join(", ")}. Omit for all jobs.`),
+  company: z.string().min(1).optional().describe("Only jobs at this company, as the user named it."),
+  sortBy: z.enum(["recent", "match"]).optional().describe("\"match\" sorts by AI match score, highest first; default is most recently added."),
+  limit: z.number().int().min(1).max(40).optional().describe("How many jobs to return, 1–40. Default 25."),
+});
 
 // Same one-optional-field shape as AgentGetResumeSchema, and never an id: the
 // model names a resume the way the user did, and the server resolves it

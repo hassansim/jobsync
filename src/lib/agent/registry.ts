@@ -16,6 +16,16 @@ export const AGENT_TOOL_META = {
     reads: [],
     invalidates: [],
   },
+  list_jobs: {
+    kind: "read",
+    description: "List, search, count or rank the user's own saved jobs in JobSync. Returns each job's title, company, location, status, AI match score (null if not matched), salary range and dates, plus the total count. Use it whenever the user asks about their jobs, applications, statuses, best matches or what to work on next. Filter by status or company when the user names one; use sortBy \"match\" for best-match questions. Never mention job ids to the user.",
+    runningLabel: "Reading your jobs…",
+    steps: [],
+    terminal: false,
+    reads: ["saved jobs"],
+    invalidates: [],
+    maxResultChars: 12_000,
+  },
   get_resume: {
     kind: "read",
     description: "Read the contents of one of the user's own resumes in JobSync and return it as text. Use it to answer a question about what a resume says. Optionally takes the resume's title; with no title the app uses the resume the user is currently viewing, or their default resume. Returns their resume titles instead if it cannot tell which one they mean.",
