@@ -1,4 +1,4 @@
-import { AiProvider } from "./ai.model";
+import { AiProvider, defaultModel } from "./ai.model";
 import type { GoalTargetsByMonth } from "./dailyGoals.model";
 
 export interface AiSettings {
@@ -26,10 +26,11 @@ export interface UserSettings {
 }
 
 export const defaultUserSettings: UserSettingsData = {
-  ai: {
-    provider: AiProvider.OLLAMA,
-    model: undefined,
-  },
+  // Ollama with no model unless the deployment sets NEXT_PUBLIC_DEFAULT_AI_*
+  ai:
+    defaultModel.provider === AiProvider.OLLAMA
+      ? { provider: AiProvider.OLLAMA, model: undefined }
+      : { provider: defaultModel.provider, model: defaultModel.model },
   display: {
     theme: "system",
   },

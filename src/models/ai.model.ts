@@ -46,7 +46,22 @@ export enum GeminiModel {
   GEMINI_1_5_FLASH = "gemini-1.5-flash",
 }
 
-export const defaultModel: AiModel = {
-  provider: AiProvider.OLLAMA,
-  model: OllamaModel.QWEN3_5_9B,
-};
+// Deployment-wide default, e.g. NEXT_PUBLIC_DEFAULT_AI_PROVIDER=gemini and
+// NEXT_PUBLIC_DEFAULT_AI_MODEL=gemini-3.5-flash-lite. NEXT_PUBLIC_ so client
+// components see it too; inlined at build time, so redeploy after changing.
+const envProvider = process.env.NEXT_PUBLIC_DEFAULT_AI_PROVIDER;
+const envDefaultProvider = (Object.values(AiProvider) as string[]).includes(
+  envProvider ?? "",
+)
+  ? (envProvider as AiProvider)
+  : undefined;
+const envDefaultModel = envDefaultProvider
+  ? process.env.NEXT_PUBLIC_DEFAULT_AI_MODEL || undefined
+  : undefined;
+
+export const defaultModel: AiModel = envDefaultProvider
+  ? { provider: envDefaultProvider, model: envDefaultModel }
+  : {
+      provider: AiProvider.OLLAMA,
+      model: OllamaModel.QWEN3_5_9B,
+    };
