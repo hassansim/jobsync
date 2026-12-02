@@ -14,6 +14,7 @@ import { AiModel } from "@/models/ai.model";
 import prisma from "@/lib/db";
 import { APP_CONSTANTS, TEMPERATURES } from "@/lib/constants";
 import { isResumeFilePath } from "@/lib/resumeFiles";
+import { ensureLocalResumeFile } from "@/lib/resumeStorage";
 import {
   RESUME_IMPORT_SYSTEM_PROMPT,
   buildResumeImportPrompt,
@@ -84,7 +85,7 @@ export const POST = async (req: NextRequest) => {
   }
   const resolvedPath = path.resolve(resume.File.filePath);
 
-  if (!fs.existsSync(resolvedPath)) {
+  if (!(await ensureLocalResumeFile(resolvedPath))) {
     return NextResponse.json(
       { error: "File not found on disk. Please re-attach the file." },
       { status: 400 },

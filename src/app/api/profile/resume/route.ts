@@ -16,6 +16,7 @@ import {
   saveResumeUpload,
   type ResumeUpload,
 } from "@/lib/resumeFiles";
+import { ensureLocalResumeFile } from "@/lib/resumeStorage";
 
 const ALLOWED_MIME = new Set<string>(APP_CONSTANTS.RESUME_ALLOWED_MIME_TYPES);
 
@@ -125,7 +126,7 @@ export const GET = async (req: NextRequest) => {
     if (
       !storedPath ||
       !isResumeFilePath(storedPath) ||
-      !fs.existsSync(path.resolve(storedPath))
+      !(await ensureLocalResumeFile(path.resolve(storedPath)))
     ) {
       return NextResponse.json({ error: "File not found" }, { status: 404 });
     }

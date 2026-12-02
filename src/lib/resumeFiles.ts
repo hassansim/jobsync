@@ -3,6 +3,7 @@ import path from "path";
 import { APP_CONSTANTS } from "@/lib/constants";
 import { getTimestampedFileName } from "@/lib/utils";
 import { log } from "@/lib/telemetry";
+import { deleteResumeObject, uploadResumeObject } from "@/lib/resumeStorage";
 
 export interface ResumeUpload {
   fileName: string;
@@ -29,6 +30,12 @@ export async function saveResumeUpload(
   await fs.mkdir(dir, { recursive: true });
   const filePath = path.join(dir, getTimestampedFileName(fileName));
   await fs.writeFile(filePath, bytes);
+  try {
+    await uploadResumeObject(filePath, bytes);
+  } catch (error) {
+    await fs.unlink(filePath).catch(() => {});
+    throw error;
+  }
   return { fileName, filePath };
 }
 
@@ -40,6 +47,7 @@ export async function removeResumeFile(filePath: string): Promise<void> {
     });
     return;
   }
+  await deleteResumeObject(filePath);
   await fs.unlink(filePath).catch((error: NodeJS.ErrnoException) => {
     if (error.code === "ENOENT") return;
     log.warn("[Resume] Could not remove file", {

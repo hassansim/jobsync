@@ -6,6 +6,7 @@ import { INSERT_ORDER, MODEL_SPECS, type BackupModel } from "./ordering";
 import { BackupDataSchema, type BackupData } from "./schema";
 import { buildManifest } from "./manifest";
 import { isResumeFilePath } from "@/lib/resumeFiles";
+import { ensureLocalResumeFile } from "@/lib/resumeStorage";
 
 type Row = Record<string, unknown>;
 
@@ -125,6 +126,7 @@ export async function buildBackupZip(
       continue;
     }
     try {
+      await ensureLocalResumeFile(file.filePath);
       const bytes = await fs.readFile(file.filePath);
       zip.file(`files/${file.id}/${path.basename(file.filePath)}`, bytes);
     } catch {
