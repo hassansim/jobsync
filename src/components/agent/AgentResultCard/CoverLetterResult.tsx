@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { AgentMarkdown } from "@/components/agent/AgentMarkdown";
 import { JobResumeFooter } from "@/components/agent/AgentResultCard/JobResumeFooter";
+import { AgentJobPicker } from "@/components/agent/AgentJobPicker";
 import { NoResumesNotice } from "@/components/agent/AgentResultCard/NoResumesNotice";
 import { ResumeSelectionPrompt } from "@/components/agent/AgentResultCard/ResumeSelectionPrompt";
 import type { AgentCoverLetterResult } from "@/models/agent.model";
@@ -13,9 +14,19 @@ export function CoverLetterResult({ output }: { output: AgentCoverLetterResult }
   if (output.status === "no_job") {
     return (
       <p className="text-sm">
-        Open the job you want a letter for first — I write for the job
-        you&apos;re looking at.
+        You have no saved jobs yet. Add the job first, then ask for a letter.
       </p>
+    );
+  }
+
+  if (output.status === "needs_job") {
+    return (
+      <AgentJobPicker
+        prompt="Which job is the letter for?"
+        jobs={output.jobs}
+        toolName="generate_cover_letter"
+        messageFor={(label) => `Generate a cover letter for ${label}`}
+      />
     );
   }
 

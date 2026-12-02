@@ -80,6 +80,7 @@ export type AgentReviewResumeInput = z.infer<typeof AgentReviewResumeSchema>;
 // the id comes from server-held page context. An id-shaped input would be an
 // IDOR surface the model could be talked into filling.
 export const AgentMatchJobSchema = z.object({
+  jobName: z.string().optional().describe("Only when the user is NOT on a job page: the saved job they mean, as they named it, e.g. \"IT Officer at Seaside Bank\". Omit it on a job page, and omit it if they named no job — the app then offers a list to pick from."),
   resumeTitle: z.string().optional().describe("The title of the resume to match against, as the user referred to it. Omit this entirely if the user did not name one — the app then uses the resume linked to the job, or their default resume."),
 });
 
@@ -89,6 +90,7 @@ export type AgentMatchJobInput = z.infer<typeof AgentMatchJobSchema>;
 // the letter is written for the job the user is viewing, and the id comes from
 // server-held page context.
 export const AgentCoverLetterSchema = z.object({
+  jobName: z.string().optional().describe("Only when the user is NOT on a job page: the saved job they mean, as they named it, e.g. \"IT Officer at Seaside Bank\". Omit it on a job page, and omit it if they named no job — the app then offers a list to pick from."),
   resumeTitle: z.string().optional().describe("The title of the resume the letter should draw on, as the user referred to it. Omit this entirely if the user did not name one — the app then uses the resume linked to the job, or their default resume."),
 });
 

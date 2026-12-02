@@ -50,8 +50,9 @@ export function buildGenerateCoverLetterTool(ctx: CoverLetterContext) {
     execute: async (raw, { toolCallId, abortSignal }): Promise<AgentCoverLetterResult> => {
       const report = toolStepReporter("generate_cover_letter", ctx.writer, toolCallId);
       report("job");
-      const jobLookup = await resolveJobForAgent(ctx.userId, ctx.pageJobId);
+      const jobLookup = await resolveJobForAgent(ctx.userId, ctx.pageJobId, raw?.jobName);
       if (jobLookup.status === "no_job") return { status: "no_job" };
+      if (jobLookup.status === "needs_job") return { status: "needs_job", jobs: jobLookup.jobs };
 
       const job = jobLookup.job;
       const jobTitle = job.JobTitle?.label ?? "this job";

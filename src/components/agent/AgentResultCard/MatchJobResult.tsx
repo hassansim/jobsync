@@ -2,6 +2,7 @@
 
 import { AgentMatchContent } from "@/components/agent/AgentMatchContent";
 import { JobResumeFooter } from "@/components/agent/AgentResultCard/JobResumeFooter";
+import { AgentJobPicker } from "@/components/agent/AgentJobPicker";
 import { NoResumesNotice } from "@/components/agent/AgentResultCard/NoResumesNotice";
 import { ResumeSelectionPrompt } from "@/components/agent/AgentResultCard/ResumeSelectionPrompt";
 import type { AgentMatchJobResult } from "@/models/agent.model";
@@ -13,9 +14,19 @@ export function MatchJobResult({ output }: { output: AgentMatchJobResult }) {
   if (output.status === "no_job") {
     return (
       <p className="text-sm">
-        Open the job you want to match first — I score the job you&apos;re
-        looking at.
+        You have no saved jobs yet. Add the job first, then ask for a match.
       </p>
+    );
+  }
+
+  if (output.status === "needs_job") {
+    return (
+      <AgentJobPicker
+        prompt="Which job should I match?"
+        jobs={output.jobs}
+        toolName="match_job"
+        messageFor={(label) => `Match my resume to ${label}`}
+      />
     );
   }
 

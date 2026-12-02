@@ -66,11 +66,13 @@ export function directCallFor(message?: UIMessage): DirectCall | undefined {
   if (message?.role !== "user") return;
   const part = message.parts.find(p => p.type === AGENT_DIRECT_INVOKE_PART_TYPE);
   if (part?.type !== AGENT_DIRECT_INVOKE_PART_TYPE) return;
-  const data = part.data as { toolName?: string; toolCallId?: unknown; input?: { resumeTitle?: unknown } } | null;
+  const data = part.data as { toolName?: string; toolCallId?: unknown; input?: { resumeTitle?: unknown; jobName?: unknown } } | null;
   if (data?.toolName === "add_question") return heldChoiceCall(data);
   if (typeof data?.toolName !== "string" || !isDirectInvokeTool(data.toolName)) return;
   const title = data.input?.resumeTitle;
   if (title !== undefined && (typeof title !== "string" || !title.trim())) return;
+  const jobName = data.input?.jobName;
+  if (jobName !== undefined && (typeof jobName !== "string" || !jobName.trim())) return;
   return { toolName: data.toolName, toolCallId: generateId(), input: data.input };
 }
 

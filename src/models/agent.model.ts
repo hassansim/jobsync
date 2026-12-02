@@ -21,13 +21,14 @@ export function directInvokeParts(
   text: string,
   toolName: DirectInvokeToolName,
   resumeTitle?: string,
+  jobName?: string,
 ): UIMessage["parts"] {
+  const input: { resumeTitle?: string; jobName?: string } = {};
+  if (resumeTitle !== undefined) input.resumeTitle = resumeTitle;
+  if (jobName !== undefined) input.jobName = jobName;
   return [
     { type: "text", text },
-    {
-      type: AGENT_DIRECT_INVOKE_PART_TYPE,
-      data: { toolName, input: resumeTitle === undefined ? {} : { resumeTitle } },
-    },
+    { type: AGENT_DIRECT_INVOKE_PART_TYPE, data: { toolName, input } },
   ];
 }
 
@@ -266,6 +267,7 @@ export type AgentMatchJobResult =
       saveError?: string;
     }
   | { status: "no_job" }
+  | { status: "needs_job"; jobs: { id: string; label: string }[] }
   | { status: "needs_selection"; resumes: { id: string; title: string }[] }
   | { status: "no_resumes" }
   | { status: "unreadable"; what: "job" | "resume"; title: string; reason: string }
@@ -289,6 +291,7 @@ export type AgentCoverLetterResult =
       saveError?: string;
     }
   | { status: "no_job" }
+  | { status: "needs_job"; jobs: { id: string; label: string }[] }
   | { status: "no_description"; jobTitle: string }
   | { status: "needs_selection"; resumes: { id: string; title: string }[] }
   | { status: "no_resumes" }
